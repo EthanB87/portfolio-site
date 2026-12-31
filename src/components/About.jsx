@@ -1,19 +1,17 @@
 import { FACTS } from '../data'
 
-// Comes straight after the hero: who Ethan is and what he offers, leading into the
-// service lines below it.
+// Who Ethan is and how he works, just before the consultation form.
 export default function About() {
   return (
-    <section id="about" className="about tinted">
+    <section id="about" className="about">
       <div className="wrap about-grid">
         <div>
           <h2>Hi, I'm Ethan.</h2>
           <p>
-            I'm a software engineer in Ontario, and I work with local and service
-            businesses in three ways. I help you <b className="key line-orange">get found</b> when people ask AI who to call. I
-            build websites and online shops that help you <b className="key line-steel">get chosen</b>. And I take the
-            repetitive work off your plate with practical AI, so your business can{' '}
-            <b className="key line-charcoal">run smoother</b>.
+            I'm a software engineer in Ontario, and I help businesses{' '}
+            <b className="key line-charcoal">automate</b> the repetitive work that fills up their week.
+            I can also help you <b className="key line-orange">get found</b> when people ask AI who to
+            call, and build a website that helps you <b className="key line-steel">get chosen</b>.
           </p>
           <p>
             Many of the businesses I work with are one person doing everything: the owner, the

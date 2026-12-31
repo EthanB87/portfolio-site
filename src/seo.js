@@ -2,7 +2,7 @@ import { BUSINESS, VISIBILITY } from './data'
 
 const servicesUrl = `${BUSINESS.url}/services/`
 const visibilityUrl = `${BUSINESS.url}/services/ai-visibility/`
-const consultingUrl = `${BUSINESS.url}/services/ai-consulting/`
+const automationUrl = `${BUSINESS.url}/services/ai-automation/`
 
 const areaServed = {
   '@type': 'AdministrativeArea',
@@ -47,12 +47,12 @@ export function businessJsonLd() {
     url: `${BUSINESS.url}/`,
     email: BUSINESS.email,
     description:
-      'AI visibility, websites and AI consulting for local and service businesses in Ontario.',
+      'AI business automation and AI agents for small and mid-sized businesses in Ontario, plus websites and AI visibility.',
     address: { '@type': 'PostalAddress', addressRegion: 'ON', addressCountry: 'CA' },
     areaServed,
     makesOffer: [
+      offer('AI business automation', 'Business automation and AI agents', automationUrl),
       ...visibilityOffers,
-      offer('AI consulting', 'AI consulting', consultingUrl),
       offer('Websites and online shops', 'Website design and development', servicesUrl),
     ],
   }

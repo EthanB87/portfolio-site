@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react'
 import { LINES } from '../data'
 
 // The hero map: one line per service, each with its stops, all meeting at the
-// "Free consultation" interchange. Lines draw on load and stops pop in as each line
+// "Free consultation" interchange. Automation is the thick main line through the middle. Lines draw on load and stops pop in as each line
 // reaches them (CSS). Once drawn, a train runs each line to the interchange (SMIL,
 // added after load and skipped entirely with reduced motion).
-const Y = { orange: 60, steel: 230, charcoal: 400 }
+const Y = { charcoal: 230, orange: 60, steel: 400 }
 const PATHS = {
   orange: 'M150 60 H520 L674 214 H700',
-  steel: 'M150 230 H700',
-  charcoal: 'M150 400 H520 L674 246 H700',
+  charcoal: 'M150 230 H700',
+  steel: 'M150 400 H520 L674 246 H700',
 }
 // Faint lines behind the services, so the map reads as part of a bigger network.
 const GHOSTS = ['M0 150 H590 L690 50 H800', 'M0 318 H250 L345 413 H800', 'M610 0 V470']
@@ -27,8 +27,8 @@ export default function RouteMap() {
   return (
     <svg className="route-map" viewBox="0 0 800 470" role="img" aria-labelledby="route-map-title">
       <title id="route-map-title">
-        Route map: three services, AI visibility, websites and AI consulting, all starting at a
-        free consultation
+        Route map: business automation is the main line, with AI visibility and websites
+        alongside it, all starting at a free consultation
       </title>
 
       {GHOSTS.map((d) => (
@@ -40,7 +40,7 @@ export default function RouteMap() {
           key={l.key}
           id={`route-${l.color}`}
           data-line={l.color}
-          className={`route line-${l.color}`}
+          className={`route line-${l.color}${l.lead ? ' lead' : ''}`}
           style={{ animationDelay: `${i * LINE_GAP}s` }}
           d={PATHS[l.color]}
           pathLength="1"

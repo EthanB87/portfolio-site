@@ -8,7 +8,7 @@ export default function ServicesIndex() {
   return (
     <PageShell current="services">
       <PageHero
-        title="Find the line that fits your business."
+        title="What I can take off your plate."
         actions={
           <a className="btn primary" href="#consult">
             Book a free consultation
@@ -16,7 +16,9 @@ export default function ServicesIndex() {
         }
       >
         <p>
-          Three services, all done by me, for local and service businesses in Ontario. Not sure which you need? That's what the free consultation is for.
+          My main work is automating repetitive jobs for businesses in Ontario. I also build websites
+          and help you get found when people ask AI who to call. Not sure what you need? That's what
+          the free consultation is for.
         </p>
       </PageHero>
 

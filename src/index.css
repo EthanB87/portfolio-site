@@ -1,7 +1,7 @@
 /* ==========================================================================
    Transit map design, job-site palette
-   Three services are three lines. Safety orange: get found (AI visibility).
-   Steel blue: get chosen (websites). Charcoal: run smoother (AI consulting).
+   Three services are three lines. Charcoal: automate (business automation, the main line).
+   Safety orange: get found (AI visibility). Steel blue: get chosen (websites).
    Every line ends at the same interchange: a free consultation.
    ========================================================================== */
 
@@ -127,6 +127,7 @@ nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px 
   fill:none;stroke:var(--line);stroke-width:14;stroke-linecap:round;stroke-linejoin:round;
   stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.6,0,.3,1) forwards;
 }
+.route.lead{stroke-width:26}
 .route,.route-group{transition:opacity .25s}
 .route-stop-wrap{opacity:0;transform-box:fill-box;transform-origin:center top;animation:pop .45s var(--ease-pop) forwards}
 .route-stop{fill:#fff;stroke:var(--ink);stroke-width:5;transition:fill .2s}
@@ -218,6 +219,15 @@ nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px 
 .line-copy .ticks b{color:var(--ink)}
 .line-price{font-weight:700;color:var(--ink) !important}
 @media(max-width:860px){.line-block{grid-template-columns:1fr}}
+
+/* the main service gets a raised panel; the others follow as plain rows */
+.line-block.lead{
+  border:2px solid var(--ink);border-top:14px solid var(--line);border-radius:12px;
+  box-shadow:var(--lift);padding:clamp(24px,4vw,48px);margin-top:36px;
+}
+.lead .line-title{font-size:clamp(30px,3.8vw,46px);font-weight:900}
+.lead .line-copy > p{font-size:19px}
+.lines-also{font-size:22px;font-weight:800;margin:64px 0 20px}
 
 /* small stops used as list bullets */
 .ticks{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
@@ -374,12 +384,14 @@ nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px 
 .bar.after{background:var(--orange)}
 .report h4{font-size:17px;font-weight:800}
 
-/* consulting offers: parallel, so no numbers */
+/* automation offers: parallel, so no numbers */
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:32px}
 .offer{border-top:6px solid var(--charcoal);padding-top:20px}
 .offer h3{margin-bottom:10px}
 .offer p{color:var(--muted)}
-@media(max-width:860px){.offers{grid-template-columns:1fr}}
+.offers.handoffs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.agent-intro{margin-top:20px}
+@media(max-width:860px){.offers,.offers.handoffs{grid-template-columns:1fr}}
 
 /* case study (AI visibility page) */
 .case-kind{
