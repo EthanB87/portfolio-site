@@ -1,3 +1,15 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/services/ai-consulting",
+      "destination": "/services/ai-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-consulting/",
+      "destination": "/services/ai-automation/",
+      "permanent": true
+    }
+  ]
 }

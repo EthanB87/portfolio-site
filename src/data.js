@@ -17,9 +17,21 @@ export const LINKS = {
 };
 
 // ---------- the three lines ----------
-// Each service is a line on the route map, in the order a customer meets a business:
-// they find it, they choose it, and the business runs well enough to keep up.
+// Each service is a line on the route map. Business automation is the main one (`lead`);
+// the other two are supporting services.
 export const LINES = [
+  {
+    key: "ai-automation",
+    lead: true,
+    color: "charcoal",
+    line: "Automate",
+    title: "AI business automation",
+    short: "I find the repetitive work eating your week, then build automations and AI agents that do it for you: answering enquiries, booking jobs, chasing invoices and keeping your records up to date. A person approves anything important.",
+    stops: ["Find", "Build", "Hand over"],
+    href: "/services/ai-automation/",
+    linkLabel: "How automation works",
+    price: "Fixed quote after a free consultation",
+  },
   {
     key: "ai-visibility",
     color: "orange",
@@ -40,17 +52,6 @@ export const LINES = [
     stops: ["Design", "Build", "Launch"],
     href: "/services/#websites",
     linkLabel: "What a website includes",
-    price: "Fixed quote after a free consultation",
-  },
-  {
-    key: "ai-consulting",
-    color: "charcoal",
-    line: "Run smoother",
-    title: "AI consulting",
-    short: "I find the repetitive work eating your week, then build the automations and tools that take it off your plate, with a person approving anything important.",
-    stops: ["Find", "Build", "Hand over"],
-    href: "/services/ai-consulting/",
-    linkLabel: "How AI consulting works",
     price: "Fixed quote after a free consultation",
   },
 ];
@@ -93,9 +94,9 @@ export const PROJECTS = [
       "Visitors arrive through a one-of-a-kind descent into the grotto, a short underwater animation that sets the mood before the shop opens up. From there, readers browse by genre or by mood, add books to a cart that looks like the rest of the shop, and check out securely in Canadian dollars.",
     ],
     feats: [
+      "Updates itself overnight. Inventory, Sarah's monthly featured pick, its blurb and its spice rating all live in a simple spreadsheet, and the site does the rest. She doesn't need a developer for day-to-day changes.",
       "Made for phones first, because that's where almost all of Sarah's customers shop. It loads fast on any of them.",
       "Real, secure checkout in Canadian dollars, built right into the shop",
-      "Sarah runs it herself. Inventory, her monthly featured pick, its blurb and its spice rating all live in a simple spreadsheet, and the site updates itself overnight. She doesn't need a developer for day-to-day changes.",
       "Built around the brand she already had (her colours, her hand-lettered logo, her voice) rather than a template",
       "Readable by AI assistants and search engines, with a plain-text version of the shop and up-to-date facts they can trust",
     ],
@@ -107,6 +108,21 @@ export const PROJECTS = [
       { src: "/work/sirens-grotto/cart.jpg", caption: "Cart and secure checkout" },
     ],
     stack: ["React", "TypeScript", "Vite"],
+  },
+  {
+    title: "Waveover",
+    kind: "My own product",
+    status: "In progress",
+    live: false,
+    repo: "https://github.com/EthanB87/Waveover",
+    blurb:
+      "An approval inbox for AI agents. When an agent needs a person to sign off, you get a notification on your phone and can approve it with one tap, from anywhere. The AI does the work and you keep the final say.",
+    feats: [
+      "One-tap approve or reply, right from the notification",
+      "Installs on your phone like an app",
+      "Free and open source",
+    ],
+    stack: ["TypeScript", "React"],
   },
   {
     title: "Apsis",
@@ -124,21 +140,6 @@ export const PROJECTS = [
       "Works fully offline, even with no signal",
     ],
     stack: ["React Native"],
-  },
-  {
-    title: "Waveover",
-    kind: "My own product",
-    status: "In progress",
-    live: false,
-    repo: "https://github.com/EthanB87/Waveover",
-    blurb:
-      "One inbox on your phone for every AI assistant that needs a person to sign off. When an AI tool is waiting on a decision, you get a notification and can approve it with one tap, from anywhere.",
-    feats: [
-      "One-tap approve or reply, right from the notification",
-      "Installs on your phone like an app",
-      "Free and open source",
-    ],
-    stack: ["TypeScript", "React"],
   },
 ];
 
@@ -163,6 +164,7 @@ export const WEBSITE_FEATURES = [
 ];
 
 export const FACTS = [
+  ["Main focus", "Business automation"],
   ["Based in", BUSINESS.area],
   ["Works with", "Local and service businesses"],
   ["You deal with", "Me, start to finish"],
@@ -309,9 +311,43 @@ export const VISIBILITY = {
   ],
 };
 
-// ---------- AI consulting ----------
+// ---------- business automation ----------
 
-export const CONSULTING = {
+export const AUTOMATION = {
+  handoffs: [
+    {
+      title: "Answering enquiries",
+      body: "New emails and website messages get read, sorted and answered with a draft reply, so nobody waits days to hear back.",
+    },
+    {
+      title: "Booking and reminders",
+      body: "Customers get offered times that fit your calendar, then a confirmation and a reminder before the day.",
+    },
+    {
+      title: "Quotes and invoices",
+      body: "Quotes get drafted from your own price list, and unpaid invoices get a polite follow-up without you having to remember.",
+    },
+    {
+      title: "Paperwork and records",
+      body: "Details move from emails, forms and PDFs into your spreadsheet, accounting or customer system, without retyping.",
+    },
+  ],
+  agent: [
+    "A regular automation follows a fixed rule: when this happens, do that. It's perfect for jobs that are the same every time.",
+    "An AI agent can handle jobs that vary. You give it a goal and access to the tools it needs. It reads what came in, works out the next step and does it, or stops and asks you.",
+    "You decide what it's allowed to do alone and what needs your approval.",
+  ],
+  // A made-up example, clearly labelled as such on the page. No real client or real results.
+  example: {
+    title: "A new enquiry at a deck repair company",
+    steps: [
+      { title: "A customer emails", body: "It's 9pm, and they want a price to fix a rotting deck." },
+      { title: "The agent reads it", body: "It checks the service area, the price list and the calendar, and sees that there are no photos." },
+      { title: "It drafts a reply", body: "The draft gives a price range, asks for photos and offers two times for a visit." },
+      { title: "The owner approves", body: "They read the draft on their phone, change a word if they like, and tap approve." },
+      { title: "The agent finishes the job", body: "It sends the reply, adds the customer to the records and sets a reminder to follow up." },
+    ],
+  },
   who: [
     "Small and mid-sized businesses that know AI could help, but aren't sure where to start",
     "Teams that lose hours to repetitive work, like copying data between systems, writing the same emails or chasing paperwork",
@@ -319,8 +355,8 @@ export const CONSULTING = {
   ],
   offers: [
     {
-      title: "Find where AI saves time",
-      body: "I look at how your team actually works and find the tasks where AI can help. You get a short, plain list of where it's worth doing and where it isn't.",
+      title: "Find what to automate",
+      body: "I look at how your team actually works and find the tasks worth automating. You get a short, plain list of where it's worth doing and where it isn't.",
     },
     {
       title: "Build automations and internal tools",
@@ -334,7 +370,7 @@ export const CONSULTING = {
   steps: [
     {
       title: "Free consultation",
-      body: "You tell me how your business runs and where the time goes. If I don't think AI will help, I'll tell you.",
+      body: "You tell me how your business runs and where the time goes. If I don't think automation will help, I'll tell you.",
     },
     {
       title: "A fixed quote",
@@ -365,6 +401,14 @@ export const CONSULTING = {
     {
       q: "What does a human approval step mean?",
       a: "It means the AI can prepare the work, but a person approves it before anything is sent, changed or paid. You decide which actions need approval.",
+    },
+    {
+      q: "Will it work with the tools I already use?",
+      a: "Often, yes. Many email, calendar, accounting and booking tools can be connected. I'll check yours before I quote, and tell you if something can't be.",
+    },
+    {
+      q: "Can AI make mistakes?",
+      a: "Yes. That's why I test it with your team first, limit what it can do alone, and have a person approve anything important.",
     },
     {
       q: "Which AI tools do you use?",

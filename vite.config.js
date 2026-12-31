@@ -15,7 +15,7 @@ export default defineConfig({
         home: resolve(root, 'index.html'),
         services: resolve(root, 'services/index.html'),
         aiVisibility: resolve(root, 'services/ai-visibility/index.html'),
-        aiConsulting: resolve(root, 'services/ai-consulting/index.html'),
+        aiAutomation: resolve(root, 'services/ai-automation/index.html'),
       },
     },
   },

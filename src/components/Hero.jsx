@@ -6,11 +6,11 @@ export default function Hero() {
     <header id="top" className="hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <h1>Your business, on the map.</h1>
+          <h1>Hand off the busywork.</h1>
           <p className="lede">
-            I'm Ethan Brockman. I help local businesses in Ontario get found when
-            people ask AI who to call, win customers with a website that works on every phone, and
-            save hours with practical automation.
+            I'm Ethan Brockman. I build automations and AI agents for businesses in Ontario. They
+            answer enquiries, book jobs, chase invoices and keep records up to date, and you
+            approve anything important.
           </p>
           <p className="lede">Every project starts with a free consultation.</p>
           <div className="actions">

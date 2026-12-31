@@ -41,9 +41,9 @@ export default function ConsultForm() {
       <div className="field">
         <label htmlFor="cf-help">What would you like help with?</label>
         <select id="cf-help" name="help" defaultValue="Not sure yet">
+          <option>Automating repetitive work</option>
           <option>Getting found when people ask AI</option>
           <option>A website or online shop</option>
-          <option>Saving time with AI and automation</option>
           <option>Not sure yet</option>
         </select>
       </div>
